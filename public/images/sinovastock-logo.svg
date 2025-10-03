@@ -1,0 +1,24 @@
+<svg width="512" height="128" viewBox="0 0 512 128" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
+  <title id="title">Sinovastock Logo</title>
+  <desc id="desc">Letter S with metallic gradient and company name</desc>
+  <defs>
+    <linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f9d7b9" />
+      <stop offset="50%" stop-color="#d49a6a" />
+      <stop offset="100%" stop-color="#a86b45" />
+    </linearGradient>
+    <linearGradient id="textGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#12131a" />
+      <stop offset="50%" stop-color="#1a1c26" />
+      <stop offset="100%" stop-color="#2c2f3d" />
+    </linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="rgba(0,0,0,0.35)" />
+    </filter>
+  </defs>
+  <g filter="url(#shadow)">
+    <path d="M92 18C60 18 44 34 44 50 44 66 60 78 86 82 112 86 128 96 128 114 128 132 110 146 80 146" transform="translate(-24 -24) scale(0.78)" fill="none" stroke="url(#grad)" stroke-width="20" stroke-linecap="round" />
+    <path d="M180 18C212 18 228 34 228 50 228 66 212 78 186 82 160 86 144 96 144 114 144 132 162 146 192 146" transform="translate(-104 -24) scale(0.78)" fill="none" stroke="url(#grad)" stroke-width="20" stroke-linecap="round" opacity="0.55" />
+  </g>
+  <text x="140" y="86" font-family="'Segoe UI', 'Inter', sans-serif" font-weight="700" font-size="72" fill="url(#textGrad)">SINOVASTOCK</text>
+</svg>
