@@ -1,6 +1,6 @@
-# Sistema de Varejo Completo
+# 📦 Inova-Stock - Sistema de Gestão de Estoque
 
-Um sistema completo de gestão para varejo desenvolvido com Next.js 14, TypeScript, Tailwind CSS e Supabase.
+Sistema completo de gestão de estoque desenvolvido com Next.js 14, TypeScript e Supabase, integrado com tabela `tcc-senai` existente.
 
 ## 🚀 Funcionalidades
 
@@ -41,8 +41,8 @@ Um sistema completo de gestão para varejo desenvolvido com Next.js 14, TypeScri
 
 1. **Clone o repositório**
 ```bash
-git clone <repository-url>
-cd sistema-varejo-completo
+git clone https://github.com/SEU_USUARIO/inova-stock.git
+cd inova-stock
 ```
 
 2. **Instale as dependências**
