@@ -41,7 +41,7 @@ Sistema completo de gestão de estoque desenvolvido com Next.js 14, TypeScript e
 
 1. **Clone o repositório**
 ```bash
-git clone https://github.com/SEU_USUARIO/inova-stock.git
+git clone https://github.com/Danielsjcampos/inova-stock.git
 cd inova-stock
 ```
 
@@ -227,7 +227,7 @@ Este projeto está sob a licença MIT. Veja o arquivo [LICENSE](LICENSE) para ma
 
 Para suporte e dúvidas:
 - Email: danielsjcampos@gmail.com
-- Issues: [GitHub Issues](https://github.com/seu-usuario/sistema-varejo-completo/issues)
+- Issues: [GitHub Issues](https://github.com/Danielsjcampos/inova-stock/issues)
 
 ## 🙏 Agradecimentos
 
