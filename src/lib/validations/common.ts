@@ -15,25 +15,37 @@ export const paginationSchema = z.object({
 });
 
 // Schema para filtros de data
-export const dateRangeSchema = z.object({
+const dateRangeFields = {
   date_from: z.string()
-    .regex(/^\d{4}-\d{2}-\d{2}$/, 'Data inicial inválida')
+    .regex(/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/, 'Data inicial invalida')
     .optional(),
-  
   date_to: z.string()
-    .regex(/^\d{4}-\d{2}-\d{2}$/, 'Data final inválida')
-    .optional()
-}).refine((data) => {
-  if (data.date_from && data.date_to) {
-    const fromDate = new Date(data.date_from);
-    const toDate = new Date(data.date_to);
-    return toDate >= fromDate;
-  }
-  return true;
-}, {
-  message: 'Data final deve ser posterior à data inicial',
-  path: ['date_to']
-});
+    .regex(/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/, 'Data final invalida')
+    .optional(),
+};
+
+function buildDateRangeSchema<T extends Record<string, z.ZodTypeAny>>(additionalShape: T) {
+  return z
+    .object({
+      ...dateRangeFields,
+      ...additionalShape,
+    })
+    .refine((data) => {
+      const from = data.date_from ? new Date(data.date_from) : null;
+      const to = data.date_to ? new Date(data.date_to) : null;
+
+      if (from && to) {
+        return to >= from;
+      }
+
+      return true;
+    }, {
+      message: 'Data final deve ser posterior ou igual a data inicial',
+      path: ['date_to'],
+    });
+}
+
+export const dateRangeSchema = buildDateRangeSchema({});
 
 // Schema para busca
 export const searchSchema = z.object({
@@ -51,17 +63,15 @@ export const productFiltersSchema = z.object({
 });
 
 // Schema para filtros de faturas
-export const invoiceFiltersSchema = z.object({
+export const invoiceFiltersSchema = buildDateRangeSchema({
   status: z.enum(['open', 'paid', 'canceled']).optional(),
-  customer_id: z.string().uuid('ID do cliente inválido').optional(),
-  ...dateRangeSchema.shape
+  customer_id: z.string().uuid('ID do cliente invalido').optional(),
 });
 
 // Schema para filtros de contas
-export const billFiltersSchema = z.object({
+export const billFiltersSchema = buildDateRangeSchema({
   status: z.enum(['open', 'paid', 'canceled']).optional(),
-  supplier_id: z.string().uuid('ID do fornecedor inválido').optional(),
-  ...dateRangeSchema.shape
+  supplier_id: z.string().uuid('ID do fornecedor invalido').optional(),
 });
 
 // Schema para configurações
@@ -99,3 +109,5 @@ export type ProductFilters = z.infer<typeof productFiltersSchema>;
 export type InvoiceFilters = z.infer<typeof invoiceFiltersSchema>;
 export type BillFilters = z.infer<typeof billFiltersSchema>;
 export type ConfigData = z.infer<typeof configSchema>;
+
+

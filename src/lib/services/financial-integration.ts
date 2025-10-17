@@ -118,9 +118,13 @@ export class FinancialIntegrationService {
         return acc;
       }, {} as Record<string, number>);
 
-      const topPaymentMethod = Object.keys(paymentMethods).reduce((a, b) => 
-        paymentMethods[a] > paymentMethods[b] ? a : b, null
-      ) as PaymentMethod | null;
+      const paymentMethodKeys = Object.keys(paymentMethods);
+      const topPaymentMethod = paymentMethodKeys.length > 0
+        ? (paymentMethodKeys.reduce((top, method) =>
+            paymentMethods[method] > paymentMethods[top] ? method : top,
+            paymentMethodKeys[0]
+          ) as PaymentMethod)
+        : null;
 
       // Receita mensal (últimos 6 meses)
       const monthlyRevenue = await this.getMonthlyRevenue(6);

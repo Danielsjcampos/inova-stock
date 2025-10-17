@@ -1,4 +1,5 @@
 import { Button } from "@/components/ui/button";
+import type { ReactNode } from "react";
 
 interface PageHeaderProps {
   title: string;
@@ -7,9 +8,10 @@ interface PageHeaderProps {
     label: string;
     onClick: () => void;
   };
+  children?: ReactNode;
 }
 
-export function PageHeader({ title, description, action }: PageHeaderProps) {
+export function PageHeader({ title, description, action, children }: PageHeaderProps) {
   return (
     <div className="flex items-center justify-between">
       <div>
@@ -18,10 +20,14 @@ export function PageHeader({ title, description, action }: PageHeaderProps) {
           <p className="text-muted-foreground">{description}</p>
         )}
       </div>
-      {action && (
-        <Button onClick={action.onClick}>
-          {action.label}
-        </Button>
+      {children ? (
+        <div className="flex items-center gap-2">{children}</div>
+      ) : (
+        action && (
+          <Button onClick={action.onClick}>
+            {action.label}
+          </Button>
+        )
       )}
     </div>
   );

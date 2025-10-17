@@ -1,6 +1,7 @@
 // Performance optimization utilities
 
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { createElement, lazy, useCallback, useEffect, useRef, useState } from 'react';
+import type { ComponentType, DependencyList, RefObject, UIEvent } from 'react';
 
 // Debounce hook for search inputs and API calls
 export function useDebounce<T>(value: T, delay: number): T {
@@ -42,7 +43,7 @@ export function useThrottle<T>(value: T, limit: number): T {
 
 // Intersection Observer hook for lazy loading
 export function useIntersectionObserver(
-  elementRef: React.RefObject<Element>,
+  elementRef: RefObject<Element>,
   options?: IntersectionObserverInit
 ) {
   const [isIntersecting, setIsIntersecting] = useState(false);
@@ -92,7 +93,7 @@ export function useVirtualScroll<T>({
   const totalHeight = items.length * itemHeight;
   const offsetY = startIndex * itemHeight;
 
-  const handleScroll = useCallback((e: React.UIEvent<HTMLDivElement>) => {
+  const handleScroll = useCallback((e: UIEvent<HTMLDivElement>) => {
     setScrollTop(e.currentTarget.scrollTop);
   }, []);
 
@@ -109,7 +110,7 @@ export function useVirtualScroll<T>({
 // Memoization utility for expensive calculations
 export function useMemoizedValue<T>(
   factory: () => T,
-  deps: React.DependencyList
+  deps: DependencyList
 ): T {
   const [value, setValue] = useState<T>(factory);
 
@@ -211,7 +212,7 @@ export class PerformanceMonitor {
   }
 
   static measureComponent(name: string) {
-    return function <T extends React.ComponentType<any>>(Component: T): T {
+    return function <T extends ComponentType<any>>(Component: T): T {
       const MeasuredComponent = (props: any) => {
         useEffect(() => {
           PerformanceMonitor.startMark(`${name}-render`);
@@ -220,7 +221,7 @@ export class PerformanceMonitor {
           };
         });
 
-        return React.createElement(Component, props);
+        return createElement(Component, props);
       };
 
       MeasuredComponent.displayName = `Measured(${Component.displayName || Component.name})`;
@@ -230,10 +231,10 @@ export class PerformanceMonitor {
 }
 
 // Bundle size optimization - dynamic imports
-export const lazyImport = <T extends React.ComponentType<any>>(
+export const lazyImport = <T extends ComponentType<any>>(
   importFunc: () => Promise<{ default: T }>
 ) => {
-  return React.lazy(importFunc);
+  return lazy(importFunc);
 };
 
 // Memory usage monitoring

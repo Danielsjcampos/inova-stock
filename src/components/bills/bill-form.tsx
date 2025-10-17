@@ -9,14 +9,15 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { useToast } from "@/components/ui/use-toast";
-import { billSchema } from "@/lib/validations/bill";
+import { billSchema, type BillFormData } from "@/lib/validations/bill";
 import { createBill } from "@/app/actions/bills";
 import { Plus, Trash2 } from "lucide-react";
-import type { BillFormData, Supplier, ProductView } from "@/types";
+import type { Supplier } from "@/types";
+import type { Product } from "@/types/tcc-senai";
 
 interface BillFormProps {
   suppliers: Supplier[];
-  products: ProductView[];
+  products: Product[];
 }
 
 export function BillForm({ suppliers, products }: BillFormProps) {
@@ -82,8 +83,8 @@ export function BillForm({ suppliers, products }: BillFormProps) {
   };
 
   const getProductCost = (productId: string) => {
-    const product = products.find(p => p.id === productId);
-    return product?.cost || 0;
+    const product = products.find(p => String(p.id) === productId);
+    return product?.totalCost ?? 0;
   };
 
   return (

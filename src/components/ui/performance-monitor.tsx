@@ -197,7 +197,7 @@ function PageLoadTime() {
   useEffect(() => {
     const navigation = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming;
     if (navigation) {
-      const loadTime = navigation.loadEventEnd - navigation.navigationStart;
+      const loadTime = navigation.loadEventEnd - navigation.startTime;
       setLoadTime(loadTime);
     }
   }, []);

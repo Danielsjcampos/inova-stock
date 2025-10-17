@@ -16,6 +16,15 @@ import {
 
 const supabase = createClient();
 
+type TccProductRow = {
+  id: number;
+  desc_item: string | null;
+  preco_venda?: string | null;
+  valor?: string | null;
+  estoque_atual: string | null;
+  categoria: string | null;
+};
+
 export class QuickSaleService {
   // Buscar produtos da tabela tcc-senai com conversão de tipos
   static async getProducts(): Promise<QuickSaleProduct[]> {
@@ -23,7 +32,7 @@ export class QuickSaleService {
       try {
         const { data, error } = await supabase
           .from('tcc-senai')
-          .select('id, desc_item, preco_venda, estoque_atual, categoria')
+          .select('id, desc_item, preco_venda, valor, estoque_atual, categoria')
           .order('desc_item');
 
         if (error) {
@@ -34,12 +43,12 @@ export class QuickSaleService {
           return [];
         }
 
-        return (data as TccSenaiProduct[]).map(product => {
+        return data.map(product => {
           try {
             return {
               id: product.id.toString(), // Converter para string
               name: product.desc_item || 'Produto sem nome',
-              price: this.parsePrice(product.preco_venda),
+              price: this.parsePrice(product.preco_venda ?? product.valor ?? null),
               stock: this.parseStock(product.estoque_atual),
               category: product.categoria || 'Sem categoria'
             };
@@ -63,7 +72,7 @@ export class QuickSaleService {
   }
 
   // Utilitário para parsing seguro de preço
-  private static parsePrice(priceStr: string): number {
+  private static parsePrice(priceStr: string | null): number {
     if (!priceStr || priceStr.trim() === '') return 0;
     
     const price = parseFloat(priceStr.replace(',', '.'));
@@ -74,7 +83,7 @@ export class QuickSaleService {
   }
 
   // Utilitário para parsing seguro de estoque
-  private static parseStock(stockStr: string): number {
+  private static parseStock(stockStr: string | null): number {
     if (!stockStr || stockStr.trim() === '') return 0;
     
     const stock = parseInt(stockStr);
@@ -93,7 +102,7 @@ export class QuickSaleService {
       try {
         const { data, error } = await supabase
           .from('tcc-senai')
-          .select('id, desc_item, preco_venda, estoque_atual, categoria')
+          .select('id, desc_item, preco_venda, valor, estoque_atual, categoria')
           .eq('id', id)
           .single();
 
@@ -109,7 +118,7 @@ export class QuickSaleService {
         return {
           id: data.id.toString(),
           name: data.desc_item || 'Produto sem nome',
-          price: this.parsePrice(data.preco_venda),
+          price: this.parsePrice(data.preco_venda ?? data.valor ?? null),
           stock: this.parseStock(data.estoque_atual),
           category: data.categoria || 'Sem categoria'
         };
@@ -542,3 +551,9 @@ export class QuickSaleService {
     }
   }
 }
+
+
+
+
+
+

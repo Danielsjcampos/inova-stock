@@ -288,18 +288,18 @@ export class QuickSaleReportsService {
 
       // Calcular crescimento
       const todayGrowth = this.calculateGrowth(
-        todayReport.summary.amount,
-        yesterdayReport.summary.amount
+        todayReport.summary.totalAmount,
+        yesterdayReport.summary.totalAmount
       );
 
       const weekGrowth = this.calculateGrowth(
-        weekReport.summary.amount,
-        lastWeekReport.summary.amount
+        weekReport.summary.totalAmount,
+        lastWeekReport.summary.totalAmount
       );
 
       const monthGrowth = this.calculateGrowth(
-        monthReport.summary.amount,
-        lastMonthReport.summary.amount
+        monthReport.summary.totalAmount,
+        lastMonthReport.summary.totalAmount
       );
 
       // Top produtos e clientes do mês

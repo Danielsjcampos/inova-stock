@@ -120,43 +120,6 @@ export interface StockAdjustmentFormData {
   notes?: string;
 }
 
-export interface ARInvoiceFormData {
-  customer_id: string;
-  invoice_number: string;
-  issue_date: string;
-  due_date: string;
-  items: {
-    product_id: string;
-    quantity: number;
-    unit_price: number;
-  }[];
-}
-
-export interface APBillFormData {
-  supplier_id: string;
-  bill_number?: string;
-  issue_date: string;
-  due_date: string;
-  items: {
-    product_id: string;
-    quantity: number;
-    unit_cost: number;
-  }[];
-}
-
-export interface ARReceiptFormData {
-  invoice_id: string;
-  amount: number;
-  receipt_date: string;
-  notes?: string;
-}
-
-export interface APPaymentFormData {
-  bill_id: string;
-  amount: number;
-  payment_date: string;
-  notes?: string;
-}
 
 // Tipos para filtros e paginação
 export interface PaginationParams {
@@ -296,3 +259,4 @@ export interface AppConfig {
     stock_low?: string;
   };
 }
+

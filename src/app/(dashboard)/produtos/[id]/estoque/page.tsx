@@ -5,7 +5,7 @@ import { StockHistoryTable } from "@/components/products/stock-history-table";
 import { getProductById, getStockMovesByProduct } from "@/lib/supabase/queries";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import type { Product } from "@/types";
+import type { Product } from "@/types/tcc-senai";
 
 interface StockAdjustmentPageProps {
   params: {
@@ -15,8 +15,14 @@ interface StockAdjustmentPageProps {
 
 export default async function StockAdjustmentPage({ params }: StockAdjustmentPageProps) {
   try {
+    const productId = Number(params.id);
+
+    if (Number.isNaN(productId)) {
+      notFound();
+    }
+
     const [productData, stockMoves] = await Promise.all([
-      getProductById(params.id),
+      getProductById(productId),
       getStockMovesByProduct(params.id)
     ]);
     
@@ -24,8 +30,12 @@ export default async function StockAdjustmentPage({ params }: StockAdjustmentPag
       notFound();
     }
 
-    const product = productData as Product;
-    const isLowStock = product.stock <= product.min_stock;
+    const product: Product = productData;
+    const isLowStock = product.currentStock <= product.minStock;
+    const averageCost =
+      product.currentStock > 0
+        ? product.totalCost / product.currentStock
+        : product.totalCost;
 
     return (
       <div className="space-y-6">
@@ -45,7 +55,7 @@ export default async function StockAdjustmentPage({ params }: StockAdjustmentPag
                 <p className="text-sm text-muted-foreground">Estoque Atual</p>
                 <div className="flex items-center space-x-2">
                   <p className={`text-2xl font-bold ${isLowStock ? 'text-red-600' : ''}`}>
-                    {product.stock}
+                    {product.currentStock}
                   </p>
                   <span className="text-muted-foreground">{product.unit}</span>
                   {isLowStock && (
@@ -56,7 +66,7 @@ export default async function StockAdjustmentPage({ params }: StockAdjustmentPag
               
               <div>
                 <p className="text-sm text-muted-foreground">Estoque Mínimo</p>
-                <p className="text-lg font-medium">{product.min_stock} {product.unit}</p>
+                <p className="text-lg font-medium">{product.minStock} {product.unit}</p>
               </div>
               
               <div>
@@ -65,7 +75,7 @@ export default async function StockAdjustmentPage({ params }: StockAdjustmentPag
                   {new Intl.NumberFormat("pt-BR", {
                     style: "currency",
                     currency: "BRL",
-                  }).format(product.cost_avg)}
+                  }).format(averageCost)}
                 </p>
               </div>
             </CardContent>
@@ -77,7 +87,7 @@ export default async function StockAdjustmentPage({ params }: StockAdjustmentPag
               <CardTitle className="text-lg">Ajustar Estoque</CardTitle>
             </CardHeader>
             <CardContent>
-              <StockAdjustmentForm productId={params.id} currentStock={product.stock} />
+              <StockAdjustmentForm productId={params.id} currentStock={product.currentStock} />
             </CardContent>
           </Card>
         </div>

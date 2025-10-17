@@ -2,9 +2,8 @@
 
 import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
-import { billSchema } from "@/lib/validations/bill";
+import { billSchema, type BillFormData } from "@/lib/validations/bill";
 import { handleSupabaseError } from "@/lib/errors";
-import type { BillFormData } from "@/types";
 
 export async function createBill(data: BillFormData) {
   try {

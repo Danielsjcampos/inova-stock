@@ -302,7 +302,6 @@ export function WebhookSettings() {
                         <Switch
                           checked={webhook.isActive}
                           onCheckedChange={() => handleToggleWebhook(webhook.id)}
-                          size="sm"
                         />
                         <div>
                           <p className="font-medium">{webhook.name}</p>

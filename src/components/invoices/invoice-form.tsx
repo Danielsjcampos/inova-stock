@@ -9,14 +9,15 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { useToast } from "@/components/ui/use-toast";
-import { invoiceSchema } from "@/lib/validations/invoice";
+import { invoiceSchema, type InvoiceFormData } from "@/lib/validations/invoice";
 import { createInvoice } from "@/app/actions/invoices";
 import { Plus, Trash2 } from "lucide-react";
-import type { InvoiceFormData, Customer, ProductView } from "@/types";
+import type { Customer } from "@/types";
+import type { Product } from "@/types/tcc-senai";
 
 interface InvoiceFormProps {
   customers: Customer[];
-  products: ProductView[];
+  products: Product[];
 }
 
 export function InvoiceForm({ customers, products }: InvoiceFormProps) {
@@ -82,7 +83,7 @@ export function InvoiceForm({ customers, products }: InvoiceFormProps) {
   };
 
   const getProductPrice = (productId: string) => {
-    const product = products.find(p => p.id === productId);
+    const product = products.find(p => String(p.id) === productId);
     return product?.price || 0;
   };
 

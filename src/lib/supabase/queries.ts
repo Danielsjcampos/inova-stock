@@ -58,8 +58,13 @@ export async function getProductCategories() {
     if (error) throw handleSupabaseError(error, 'getProductCategories');
     
     // Return unique categories
-    const categories = [...new Set(data.map(item => item.categoria).filter(Boolean))];
-    return categories as string[];
+    const categoriesSet = new Set<string>();
+    for (const item of data ?? []) {
+      if (item.categoria) {
+        categoriesSet.add(item.categoria);
+      }
+    }
+    return Array.from(categoriesSet);
   } catch (error: any) {
     if (error.name?.includes('TccSenai')) throw error;
     throw handleSupabaseError(error, 'getProductCategories');
@@ -77,8 +82,13 @@ export async function getProductBrands() {
     if (error) throw handleSupabaseError(error, 'getProductBrands');
     
     // Return unique brands
-    const brands = [...new Set(data.map(item => item.marca).filter(Boolean))];
-    return brands as string[];
+    const brandsSet = new Set<string>();
+    for (const item of data ?? []) {
+      if (item.marca) {
+        brandsSet.add(item.marca);
+      }
+    }
+    return Array.from(brandsSet);
   } catch (error: any) {
     if (error.name?.includes('TccSenai')) throw error;
     throw handleSupabaseError(error, 'getProductBrands');
@@ -210,8 +220,13 @@ export async function getProductSuppliers(): Promise<string[]> {
     if (error) throw handleSupabaseError(error, 'getProductSuppliers');
     
     // Return unique suppliers
-    const suppliers = [...new Set(data.map(item => item.fornecedor).filter(Boolean))];
-    return suppliers as string[];
+    const suppliersSet = new Set<string>();
+    for (const item of data ?? []) {
+      if (item.fornecedor) {
+        suppliersSet.add(item.fornecedor);
+      }
+    }
+    return Array.from(suppliersSet);
   } catch (error: any) {
     if (error.name?.includes('TccSenai')) throw error;
     throw handleSupabaseError(error, 'getProductSuppliers');

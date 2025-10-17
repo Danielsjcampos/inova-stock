@@ -2,11 +2,10 @@
 
 import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
-import { receiptSchema } from "@/lib/validations/invoice";
+import { receiptSchema, type ReceiptFormData } from "@/lib/validations/invoice";
 import { handleSupabaseError } from "@/lib/errors";
-import type { ARReceiptFormData } from "@/types";
 
-export async function createReceipt(data: ARReceiptFormData) {
+export async function createReceipt(data: ReceiptFormData) {
   try {
     const validatedData = receiptSchema.parse(data);
     const supabase = createClient();

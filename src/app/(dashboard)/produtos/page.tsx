@@ -5,6 +5,7 @@ import { ProductsFilters } from "@/components/products/products-filters";
 import { getProducts, getProductCategories, getProductBrands } from "@/lib/supabase/queries";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
+import type { ProductFilters } from "@/types/tcc-senai";
 
 interface ProductsPageProps {
   searchParams: {
@@ -15,8 +16,14 @@ interface ProductsPageProps {
 }
 
 export default async function Produtos({ searchParams }: ProductsPageProps) {
+  const filters: ProductFilters = {
+    category: searchParams.category,
+    brand: searchParams.brand,
+    lowStock: searchParams.lowStock === "true" ? true : undefined,
+  };
+
   const [products, categories, brands] = await Promise.all([
-    getProducts(searchParams),
+    getProducts(filters),
     getProductCategories(),
     getProductBrands(),
   ]);

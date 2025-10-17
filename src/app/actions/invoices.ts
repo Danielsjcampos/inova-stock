@@ -2,11 +2,10 @@
 
 import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
-import { invoiceSchema } from "@/lib/validations/invoice";
+import { invoiceSchema, type InvoiceFormData } from "@/lib/validations/invoice";
 import { handleSupabaseError } from "@/lib/errors";
-import type { ARInvoiceFormData } from "@/types";
 
-export async function createInvoice(data: ARInvoiceFormData) {
+export async function createInvoice(data: InvoiceFormData) {
   try {
     const validatedData = invoiceSchema.parse(data);
     const supabase = createClient();
@@ -22,7 +21,7 @@ export async function createInvoice(data: ARInvoiceFormData) {
       .from("ar_invoices")
       .insert({
         customer_id: validatedData.customer_id,
-        invoice_number: validatedData.invoice_number,
+        invoice_number: validatedData.number,
         issue_date: validatedData.issue_date,
         due_date: validatedData.due_date,
         total_amount: totalAmount,
